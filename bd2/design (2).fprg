@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<flowgorithm fileversion="2.11">
+    <attributes>
+        <attribute name="name" value="Oyutny dungiin sistem"/>
+        <attribute name="authors" value="APL121 bd2"/>
+        <attribute name="about" value="Undsen tsesiin davtalt, ID-aar haih, GPA-gaar erembeleh (bubble sort)"/>
+        <attribute name="saved" value="2026-12-07 04:45:00 PM"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="id" type="Integer" array="True" size="50"/>
+            <declare name="gpa" type="Real" array="True" size="50"/>
+            <declare name="n" type="Integer" array="False" size=""/>
+            <declare name="choice" type="Integer" array="False" size=""/>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <declare name="k" type="Integer" array="False" size=""/>
+            <declare name="key" type="Integer" array="False" size=""/>
+            <declare name="newId" type="Integer" array="False" size=""/>
+            <declare name="newGpa" type="Real" array="False" size=""/>
+            <comment text="C kod: load_data() - data/students.txt-ees achaalna. Flowgorithm-d file bhgui tul n=0 gej tooloh"/>
+            <assign variable="n" expression="0"/>
+            <output expression="&quot;OYUTNY DUNGIIN SISTEM&quot;" newline="True"/>
+            <do expression="choice != 0">
+                <output expression="&quot;1.Nemeh 2.Jagsaalt 3.ID-aar haih 4.GPA-gaar erembeleh 0.Garah&quot;" newline="True"/>
+                <output expression="&quot;Songolt (0-4):&quot;" newline="True"/>
+                <input variable="choice"/>
+                <if expression="choice != 0">
+                    <then>
+                        <if expression="choice == 1">
+                            <then>
+                                <input variable="newId"/>
+                                <input variable="newGpa"/>
+                                <assign variable="id[n]" expression="newId"/>
+                                <assign variable="gpa[n]" expression="newGpa"/>
+                                <assign variable="n" expression="n + 1"/>
+                                <comment text="C kod: add_student(db, &amp;n) + save_data()"/>
+                            </then>
+                            <else>
+                                <if expression="choice == 2">
+                                    <then>
+                                        <for variable="i" start="0" end="n - 1" step="1">
+                                            <output expression="ToString(id[i]) &amp; &quot; | &quot; &amp; ToString(gpa[i])" newline="True"/>
+                                        </for>
+                                    </then>
+                                    <else>
+                                        <if expression="choice == 3">
+                                            <then>
+                                                <output expression="&quot;ID:&quot;" newline="True"/>
+                                                <input variable="key"/>
+                                                <assign variable="k" expression="FindStudent(id, n, key)"/>
+                                                <if expression="k &lt; 0">
+                                                    <then>
+                                                        <output expression="&quot;Oldsongui.&quot;" newline="True"/>
+                                                    </then>
+                                                    <else>
+                                                        <output expression="&quot;GPA = &quot; &amp; ToString(gpa[k])" newline="True"/>
+                                                    </else>
+                                                </if>
+                                            </then>
+                                            <else>
+                                                <if expression="choice == 4">
+                                                    <then>
+                                                        <call expression="SortByGpa(id, gpa, n)"/>
+                                                        <for variable="i" start="0" end="n - 1" step="1">
+                                                            <output expression="ToString(id[i]) &amp; &quot; | &quot; &amp; ToString(gpa[i])" newline="True"/>
+                                                        </for>
+                                                        <comment text="C kod: sort_students() + save_data()"/>
+                                                    </then>
+                                                    <else>
+                                                        <output expression="&quot;Aldaa: 0-4 hoorond too oruulna uu.&quot;" newline="True"/>
+                                                    </else>
+                                                </if>
+                                            </else>
+                                        </if>
+                                    </else>
+                                </if>
+                            </else>
+                        </if>
+                    </then>
+                    <else/>
+                </if>
+            </do>
+            <comment text="C kod: save_data() - garahad data/students.txt-d hadgalna"/>
+            <output expression="&quot;Hadgallaa. Bayartai!&quot;" newline="True"/>
+        </body>
+    </function>
+        <function name="FindStudent" type="Integer" variable="result">
+            <parameters>
+                <parameter name="id" type="Integer" array="True"/>
+                <parameter name="n" type="Integer" array="False"/>
+                <parameter name="key" type="Integer" array="False"/>
+            </parameters>
+            <body>
+                <declare name="result" type="Integer" array="False" size=""/>
+                <declare name="i" type="Integer" array="False" size=""/>
+                <assign variable="result" expression="-1"/>
+                <for variable="i" start="0" end="n - 1" step="1">
+                    <if expression="id[i] == key">
+                        <then>
+                            <assign variable="result" expression="i"/>
+                        </then>
+                        <else/>
+                    </if>
+                </for>
+            </body>
+        </function>
+        <function name="SortByGpa" type="None" variable="">
+            <parameters>
+                <parameter name="id" type="Integer" array="True"/>
+                <parameter name="gpa" type="Real" array="True"/>
+                <parameter name="n" type="Integer" array="False"/>
+            </parameters>
+            <body>
+                <declare name="p" type="Integer" array="False" size=""/>
+                <declare name="i" type="Integer" array="False" size=""/>
+                <declare name="tmpId" type="Integer" array="False" size=""/>
+                <declare name="tmpGpa" type="Real" array="False" size=""/>
+                <for variable="p" start="0" end="n - 2" step="1">
+                    <for variable="i" start="0" end="n - 2 - p" step="1">
+                        <if expression="gpa[i] &lt; gpa[i + 1]">
+                            <then>
+                            <assign variable="tmpGpa" expression="gpa[i]"/>
+                            <assign variable="gpa[i]" expression="gpa[i + 1]"/>
+                            <assign variable="gpa[i + 1]" expression="tmpGpa"/>
+                            <assign variable="tmpId" expression="id[i]"/>
+                            <assign variable="id[i]" expression="id[i + 1]"/>
+                            <assign variable="id[i + 1]" expression="tmpId"/>
+                            </then>
+                            <else/>
+                        </if>
+                    </for>
+                </for>
+            </body>
+        </function>
+</flowgorithm>
