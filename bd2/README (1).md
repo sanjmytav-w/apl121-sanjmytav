@@ -79,24 +79,3 @@ GPA: 3.29 (Sain)
 | 7 | Struct/массивыг заагчаар өөрчлөх | `add_student(Student a[], int *n)`: `*n`-г өөрчилнө, `a[]`-д оюутан нэмнэ; `sort_students(Student a[], …)`, `load_data(Student a[])` массивыг өөрчилнө |
 | 8 | Файл: ачаалах, хадгалах | `load_data()` (`fopen`, `fscanf`, `fclose`), `save_data()` (`fopen`, `fprintf`, `fclose`) |
 | 9 | Буруу оролтод унахгүй | `read_int()`, `read_name()` (do-while-ээр дахин асууна), `add_student()` (давхар ID), `load_data()` (эвдэрсэн/байхгүй файл), `calc_gpa()` (0-д хуваахаас сэргийлнэ) |
-
-## Хичээл ↔ код (бичлэгт тайлбарлахад)
-
-| Лекц | Кодод хаана |
-|---|---|
-| 6 — `if`/`switch`, validate | `main` дахь `switch`, `grade_point()`, `grade_letter()` |
-| 7 — `do-while` цэс, `for`, `break` | `main`-ийн цэс, `read_int()`, `read_name()`, `load_data()` дахь `break` |
-| 9 — массив | `score[]`, `credit[]`, `db[]`, `= {0}` |
-| 10 — функц, массив дамжуулах | бүх функц, `print_list(Student a[], int n)` |
-| 11 — рекурс | `total_credits()`, `weighted_sum()` (`sum 1..n`-тэй адил хэлбэр) |
-| 12 — тэмдэгт мөр, struct | `Student`, `fgets`, `strlen`, `strcpy`, `strcmp` |
-| 13 — хайлт, эрэмбэлэлт | `find_student()` (linear), `sort_students()` (bubble) |
-| 14 — заагч, файл | `int *n` ба `&n`; `FILE *f`, `fopen` → NULL шалгах → `fprintf`/`fscanf` → `fclose` |
-
-**Лекцээс гадуурх 2 зүйл** (бичлэгт нэг өгүүлбэрээр тайлбарлана):
-- `sscanf(line, "%d", &x)` — `scanf`-тэй адил боловч гараас биш, `fgets`-ээр авсан мөрнөөс уншина. `fscanf`-тэй адил уншсан утгын тоог буцаана (`== 1` бол амжилттай).
-- `exit(0)` — оролтын төгсгөл (Ctrl+D) ирвэл программыг шууд дуусгана (`main` доторх `return 0`-тэй адил, гэхдээ ямар ч функцээс).
-
-## Бичлэг
-
-(Холбоосыг энд бичнэ — YouTube Unlisted эсвэл OneDrive)
